@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import './Friendship.css'
+import image1 from "./assets/image1.png";
+import image2 from "./assets/image2.jpeg";
+import song from "./assets/song.mp3";
+import "./Friendship.css";
 
 const lines = [
   "I wasn’t always good at saying things when they mattered,",
@@ -20,48 +23,58 @@ export default function Friendship() {
 
   useEffect(() => {
     if (visibleCount < lines.length) {
-      const t = setTimeout(() => setVisibleCount((c) => c + 1), 3000);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => {
+        setVisibleCount((prev) => prev + 1);
+      }, 3000);
+
+      return () => clearTimeout(timer);
     }
   }, [visibleCount]);
 
   return (
     <div className="page">
+      
+      {/* Intro */}
       <section className="section full">
         <h1 className="title">Hello Fay, I made this for you.</h1>
         <p className="subtitle">Just something simple.</p>
       </section>
 
+      {/* First Image */}
       <section className="section">
-        <img src="/image1.png" alt="memory" className="image" />
+        <img src={image1} alt="memory 1" className="image" />
         <p className="caption">Can't stop looking at this.</p>
       </section>
 
+      {/* Message */}
       <section className="section message">
         {lines.slice(0, visibleCount).map((text, idx) => (
           <p key={idx} className="line typewriter">
-            {text}
+            {text || "\u00A0"}
           </p>
         ))}
       </section>
 
+      {/* Second Image */}
       <section className="section">
-        <img src="/image2.jpeg" alt="memory" className="image" />
+        <img src={image2} alt="memory 2" className="image" />
         <p className="caption">What a smile.</p>
       </section>
 
+      {/* Audio */}
       <section className="section">
         <p className="music-title">This felt right here</p>
         <audio controls autoPlay loop className="audio">
-          <source src="/song.mp3" type="audio/mpeg" />
+          <source src={song} type="audio/mpeg" />
+          Your browser does not support the audio element.
         </audio>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <p>@special dedication for you.</p>
         <span>— Abisai</span>
       </footer>
+
     </div>
   );
 }
